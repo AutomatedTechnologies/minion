@@ -1,4 +1,4 @@
-Minion 0.4.4 — for High Sierra, Intel (x64)
+Minion 0.4.5 — for High Sierra, Intel (x64)
 ====================================================
 
 What this is
@@ -16,7 +16,9 @@ Minion is the app's name on every surface — bundle Minion.app under
 the Academy bundle identity com.detroitautomationacademy.minion,
 with the Minion mark: the scheming side-eye dog, rendered to the
 Academy monochrome standard (white tile, ink artwork, no black
-field). Version 0.4.4 is identified by version alone.
+field). Version 0.4.5 is identified by version alone.
+
+New in 0.4.5: a local file system connector. Minion can work with folders on this Mac only where you grant them: the system folder picker asks, read-only is the default, and writing needs a second explicit confirmation per granted folder. Operations are confined to granted folders; escapes, including through symlinks, are refused. The connector answers only Minion's own local terminal window, never hosted remote content. Grants persist, are re-checked on launch, and can be revoked.
 
 New in 0.4.4: the application menu now reads Minion all the way
 down. In earlier builds the Hide and Quit items at the bottom of

@@ -1,6 +1,6 @@
 'use strict';
 /*
- * academy.cjs — Minion 0.4.4, main process.
+ * academy.cjs — Minion 0.4.5, main process.
  *
  * The Academy feature layer over the upstream shell:
  *  - Sent-message history (history.cjs): persisted per conversation
@@ -781,8 +781,8 @@ function install(ctx) {
 
   app.setAboutPanelOptions({
     applicationName: 'Minion',
-    applicationVersion: ctx.buildLabel || '0.4.4',
-    version: '0.4.4',
+    applicationVersion: ctx.buildLabel || '0.4.5',
+    version: '0.4.5',
     copyright:
       'Unofficial build: not a Meta product and not endorsed by Meta. ' +
       'The application layer is MIT-licensed open source; the license ' +

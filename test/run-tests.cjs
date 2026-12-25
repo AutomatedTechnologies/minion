@@ -1,6 +1,6 @@
 'use strict';
 /*
- * run-tests.cjs — Minion 0.4.4 verification.
+ * run-tests.cjs — Minion 0.4.5 verification.
  * Plain Node (>= the Electron 22 runtime's Node 16 semantics; runs on
  * any modern Node). Covers:
  *  1. history.cjs store: add/dedupe/caps/isolation/persistence/evict.
@@ -405,7 +405,7 @@ ok('academy5: terminal page is a self-contained shell surface', () => {
 
 ok('academy5: terminal wiring across main, academy, preload', () => {
   const main = fs.readFileSync(path.join(ELE, 'main.cjs'), 'utf8');
-  assert.ok(/ACADEMY_BUILD_LABEL = "0\.4\.4"/.test(main), 'build label is 0.4.4');
+  assert.ok(/ACADEMY_BUILD_LABEL = "0\.4\.5"/.test(main), 'build label is 0.4.5');
   assert.ok(/__academyTerminal/.test(main), 'activate handler can tell the terminal window apart');
   const academy = fs.readFileSync(path.join(ELE, 'academy.cjs'), 'utf8');
   assert.ok(/label: 'Terminal'/.test(academy), 'View menu carries the Terminal item');
@@ -474,7 +474,7 @@ ok('floor audit: no post-floor APIs in the new app-layer code', () => {
   assert.ok(/preload: ACADEMY_PRELOAD/.test(main), 'main window carries the preload');
   assert.ok(/preload: ACADEMY_PRELOAD,/.test(main.replace(/\s+/g, ' ')) || /preload: ACADEMY_PRELOAD/.test(main), 'popup carries the preload');
   const pkg = JSON.parse(fs.readFileSync(path.join(APP, 'package.json'), 'utf8'));
-  assert.strictEqual(pkg.version, '0.4.4');
+  assert.strictEqual(pkg.version, '0.4.5');
   assert.strictEqual(pkg.build.appId, 'com.detroitautomationacademy.minion');
 });
 

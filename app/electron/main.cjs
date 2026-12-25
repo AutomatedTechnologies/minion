@@ -26,6 +26,7 @@ const {
 // pane stack from the T1 design is NOT applied to popups; they get
 // computed, clamped initial bounds instead.
 const academy = require("./academy.cjs");
+const fsConnector = require("./fs-ipc.cjs");
 const {
   createMarkdownRouter,
   DISTRO_BUNDLE_ID,
@@ -36,7 +37,7 @@ const {
   placementFor,
 } = require("./window-state.cjs");
 
-const ACADEMY_BUILD_LABEL = "0.4.4";
+const ACADEMY_BUILD_LABEL = "0.4.5";
 const ACADEMY_PRELOAD = path.join(__dirname, "preload.cjs");
 
 // Set by start() once the feature layer is installed; window
@@ -530,6 +531,7 @@ function start() {
       buildLabel: ACADEMY_BUILD_LABEL,
       lsDefault: createLsDefaultClient(),
     });
+    fsConnector.install({ app, dialog, ipcMain });
     installMarkdownRouter();
     academyLayer.gateWelcome(createMinionWindow);
     app.on("activate", () => {
